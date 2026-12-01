@@ -1,0 +1,1 @@
+{"experiment": "B_probe", "started_utc": "2026-11-17T00:27:23+00:00", "nos3_version": "v1_07_05", "docker_version": "Docker version 29.9.2, build a82e528", "host": "Linux-7.0.0-38-generic-aarch64-with-glibc2.43", "targets": ["cryptolib", "radio-sim", "time-driver", "truth42", "nos-engineer-server"], "rounds": 1, "window_s": 15}

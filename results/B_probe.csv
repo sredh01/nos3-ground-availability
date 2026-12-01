@@ -1,0 +1,5 @@
+timestamp_utc,round,component,base_main,base_bypass,frozen_main,frozen_bypass
+2026-11-17T00:27:54+00:00,1,sc01-cryptolib-gsw,11.07,14.33,0.0,5.73
+2026-11-17T00:28:35+00:00,1,sc01-radio-sim,11.53,14.8,0.0,0.0
+2026-11-17T00:29:17+00:00,1,nos-time-driver,8.53,10.8,0.0,0.0
+2026-11-17T00:29:58+00:00,1,sc01-truth42sim,12.47,16.07,0.0,0.0
