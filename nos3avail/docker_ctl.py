@@ -64,3 +64,33 @@ def crash_and_restart(name, restart_args, down_seconds):
     time.sleep(down_seconds)
     docker("rm", "-f", name)
     return docker(*restart_args).returncode == 0
+
+
+# Network degradation (packet loss / delay) with Linux netem section 
+
+def _in_netns(name, *cmd):
+    # Run a command inside the container's network, using the VM's own tools
+    # This needs sudo command
+    pid = docker("inspect", "-f", "{{.State.Pid}}", name).stdout.strip()
+    return subprocess.run(["sudo", "-n", "nsenter", "-t", pid, "-n", *cmd],
+                          capture_output=True, text=True)
+
+
+def net_interfaces(name):
+    # Network cards inside the container ("eth0"), skipping loopback
+    r = _in_netns(name, "ip", "-o", "link", "show")
+    if r.returncode != 0:
+        raise RuntimeError("Could not enter the container's network. Run `sudo -v` first, then retry.")
+    names = [line.split(":")[1].strip().split("@")[0] for line in r.stdout.splitlines()]
+    return [n for n in names if n != "lo"]
+
+
+def degrade(name, loss_pct=0, delay_ms=0):
+    # Make the container's outgoing traffic lossy and/or slow; 0 and 0 means a clean network
+    for dev in net_interfaces(name):
+        _in_netns(name, "tc", "qdisc", "del", "dev", dev, "root")  # clear any old rule
+        if loss_pct or delay_ms:
+            r = _in_netns(name, "tc", "qdisc", "add", "dev", dev, "root", "netem",
+                          "loss", f"{loss_pct}%", "delay", f"{delay_ms}ms")
+            if r.returncode != 0:
+                raise RuntimeError(f"tc failed on {dev}: {r.stderr.strip()}")

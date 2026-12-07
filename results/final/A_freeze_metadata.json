@@ -1,0 +1,1 @@
+{"experiment": "A_freeze", "started_utc": "2026-12-07T15:26:36+00:00", "nos3_version": "v1_07_05", "docker_version": "Docker version 29.9.2, build a82e528", "host": "Linux-7.0.0-43-generic-aarch64-with-glibc2.43", "node": "sc01-cryptolib-gsw", "image": "ivvitc/nos3-64:20260619", "trials": 10, "window_s": 15}
